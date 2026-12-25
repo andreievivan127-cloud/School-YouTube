@@ -1,0 +1,1111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Video Search</title>
+
+<style>
+:root {
+    color-scheme: dark;
+    font-family: Arial, sans-serif;
+    background: #050505;
+    color: white;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: #050505;
+    min-height: 100vh;
+}
+
+header {
+    background: #080808;
+    border-bottom: 1px solid #292929;
+    padding: 17px;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+form {
+    display: flex;
+    gap: 9px;
+    max-width: 930px;
+    margin: auto;
+}
+
+input {
+    min-width: 0;
+    flex: 1;
+    background: #131313;
+    color: white;
+    border: 1px solid #444;
+    border-radius: 28px;
+    padding: 13px 18px;
+    font-size: 16px;
+}
+
+button {
+    background: #222;
+    color: white;
+    border: 1px solid #444;
+    border-radius: 20px;
+    padding: 11px 16px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #333;
+}
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+    outline: 2px solid #8cbcff;
+}
+
+.searchButton {
+    background: #eee;
+    color: black;
+    font-weight: bold;
+}
+
+.keyboardButton {
+    font-size: 23px;
+}
+
+main {
+    max-width: 1220px;
+    margin: auto;
+    padding: 23px 16px;
+}
+
+.settings {
+    margin-bottom: 22px;
+    color: #aaa;
+    font-size: 13px;
+}
+
+select {
+    background: #151515;
+    color: white;
+    border: 1px solid #333;
+    padding: 8px;
+    border-radius: 8px;
+}
+
+.videos {
+    display: grid;
+    grid-template-columns:
+        repeat(auto-fill, minmax(250px, 1fr));
+    gap: 20px;
+}
+
+.video {
+    background: #101010;
+    border: 1px solid #242424;
+    border-radius: 12px;
+    overflow: hidden;
+    text-align: left;
+    padding: 0;
+    width: 100%;
+}
+
+.video:hover {
+    background: #202020;
+}
+
+.video img {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+}
+
+.videoInfo {
+    padding: 12px;
+}
+
+.videoInfo h3 {
+    font-size: 15px;
+    line-height: 1.4;
+    margin: 0 0 8px;
+}
+
+.videoInfo p {
+    color: #aaa;
+    font-size: 13px;
+}
+
+#status {
+    color: #bbb;
+    line-height: 1.5;
+}
+
+#loadMore {
+    display: none;
+    margin: 30px auto;
+}
+
+#playerBox {
+    display: none;
+    margin-bottom: 25px;
+}
+
+#player {
+    width: 100%;
+    max-width: 950px;
+    aspect-ratio: 16 / 9;
+    border: none;
+    border-radius: 12px;
+}
+
+.playerButtons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.playerButtons a {
+    color: white;
+    text-decoration: none;
+    background: #222;
+    border: 1px solid #444;
+    border-radius: 20px;
+    padding: 11px 16px;
+}
+
+.keyboard {
+    max-width: 930px;
+    margin: 15px auto 0;
+    padding: 13px;
+    background: #171717;
+    border: 1px solid #444;
+    border-radius: 16px;
+}
+
+.keyboard[hidden] {
+    display: none;
+}
+
+.keyboardHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.keyboardRows {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.keyboardRow {
+    display: flex;
+    justify-content: center;
+    gap: 5px;
+}
+
+.key {
+    flex: 1;
+    min-width: 0;
+    padding: 11px 2px;
+    border-radius: 8px;
+    background: #303030;
+    font-size: 16px;
+}
+
+.key.wide {
+    flex: 2.5;
+}
+
+.key.space {
+    flex: 5;
+}
+
+.key.active {
+    background: #666;
+}
+
+.privacy {
+    margin-top: 40px;
+    padding: 20px;
+    background: #121212;
+    border: 1px solid #555;
+    border-radius: 13px;
+    color: #ddd;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.privacy strong {
+    color: white;
+}
+
+.privacy ul {
+    padding-left: 22px;
+}
+
+@media (max-width: 600px) {
+    form {
+        gap: 5px;
+    }
+
+    input {
+        padding: 11px;
+        font-size: 15px;
+    }
+
+    .keyboardButton {
+        padding: 8px;
+    }
+
+    .videos {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+        gap: 10px;
+    }
+
+    .videoInfo h3 {
+        font-size: 13px;
+    }
+
+    .key {
+        font-size: 12px;
+        padding: 10px 1px;
+    }
+
+    .keyboardRow {
+        gap: 3px;
+    }
+}
+
+@media (max-width: 350px) {
+    .videos {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+
+<form id="searchForm">
+
+    <input
+        id="searchInput"
+        type="search"
+        placeholder="Search videos..."
+        autocomplete="off"
+        required
+    >
+
+    <button
+        id="keyboardButton"
+        class="keyboardButton"
+        type="button"
+        aria-label="Russian keyboard"
+        aria-expanded="false"
+        aria-controls="keyboard"
+        title="Russian keyboard">
+        ⌨
+    </button>
+
+    <button class="searchButton" type="submit">
+        Search
+    </button>
+
+</form>
+
+<section id="keyboard" class="keyboard" hidden>
+
+    <div class="keyboardHeader">
+        <strong>Russian Keyboard</strong>
+
+        <button id="closeKeyboard" type="button">
+            ✕
+        </button>
+    </div>
+
+    <div id="keyboardRows" class="keyboardRows"></div>
+
+</section>
+
+</header>
+
+<main>
+
+<div class="settings">
+
+    <label for="serverSelect">
+        Search provider:
+    </label>
+
+    <select id="serverSelect">
+
+        <option value="auto">
+            Auto (Invidious)
+        </option>
+
+        <option value="https://inv.nadeko.net">
+            Nadeko
+        </option>
+
+        <option value="https://invidious.nerdvpn.de">
+            NerdVPN
+        </option>
+
+        <option value="https://invidious.tiekoetter.com">
+            Tiekoetter
+        </option>
+
+        <option value="https://yt.chocolatemoo53.com">
+            Chocolatemoo
+        </option>
+
+    </select>
+
+</div>
+
+<section id="playerBox">
+
+    <div class="playerButtons">
+
+        <button id="closePlayer" type="button">
+            ✕ Close player
+        </button>
+
+        <a
+            id="youtubeLink"
+            href="https://www.youtube.com/"
+            target="_blank"
+            rel="noopener noreferrer">
+            ▶ Watch on YouTube
+        </a>
+
+    </div>
+
+    <h2 id="videoTitle"></h2>
+
+    <iframe
+        id="player"
+        title="YouTube video player"
+        referrerpolicy="strict-origin-when-cross-origin"
+        allow="autoplay; encrypted-media; picture-in-picture"
+        allowfullscreen>
+    </iframe>
+
+    <p style="color:#aaa;font-size:13px">
+        If error 153 appears, use Watch on YouTube.
+    </p>
+
+</section>
+
+<h2 id="heading">Search for videos</h2>
+
+<p id="status" role="status" aria-live="polite">
+    Type a topic and press Search.
+</p>
+
+<div id="videos" class="videos"></div>
+
+<button id="loadMore" type="button">
+    Load 10 more
+</button>
+
+<div id="scrollTrigger"></div>
+
+<section class="privacy">
+
+    <h3>⚠ Privacy & Data Notice</h3>
+
+    <p>
+        This is an independent video search website.
+        It is not affiliated with YouTube, Google,
+        or Invidious.
+    </p>
+
+    <p>
+        This website does not ask for passwords,
+        access personal files, save search history,
+        or include its own analytics.
+    </p>
+
+    <ul>
+
+        <li>
+            <strong>Search:</strong>
+            Search queries and connection information
+            are sent to third-party Invidious servers.
+            These servers may log requests.
+        </li>
+
+        <li>
+            <strong>Thumbnails:</strong>
+            Video images are loaded from i.ytimg.com.
+            This service receives connection information.
+        </li>
+
+        <li>
+            <strong>Playback:</strong>
+            Videos use youtube-nocookie.com.
+            YouTube may process connection and playback
+            information and use cookies or similar technologies.
+        </li>
+
+        <li>
+            <strong>Hosting:</strong>
+            If hosted on GitHub Pages,
+            GitHub may log visitor IP addresses.
+        </li>
+
+    </ul>
+
+    <p>
+        <strong>
+            Do not enter personal or confidential
+            information into search.
+        </strong>
+    </p>
+
+    <p>
+        Third-party services cannot be guaranteed
+        to be completely private.
+        Search availability depends on public
+        Invidious servers and browser CORS permissions.
+    </p>
+
+</section>
+
+</main>
+
+<script>
+"use strict";
+
+// ======================================
+// SEARCH SERVERS
+// ======================================
+
+const servers = [
+    "https://inv.nadeko.net",
+    "https://invidious.nerdvpn.de",
+    "https://invidious.tiekoetter.com",
+    "https://yt.chocolatemoo53.com"
+];
+
+const input = document.getElementById("searchInput");
+
+const videosContainer =
+    document.getElementById("videos");
+
+const statusText =
+    document.getElementById("status");
+
+const loadMoreButton =
+    document.getElementById("loadMore");
+
+let searchQuery = "";
+let currentPage = 1;
+let currentServer = "";
+
+let videoBuffer = [];
+
+let loading = false;
+let finished = false;
+
+let searchVersion = 0;
+
+const shownVideos = new Set();
+
+// ======================================
+// RUSSIAN VIRTUAL KEYBOARD
+// ======================================
+
+const keyboardRows = [
+    "йцукенгшщзхъ",
+    "фывапролджэ",
+    "ячсмитьбю"
+];
+
+let shiftEnabled = false;
+
+function insertText(text) {
+
+    const start =
+        input.selectionStart ?? input.value.length;
+
+    const end =
+        input.selectionEnd ?? input.value.length;
+
+    input.setRangeText(
+        text,
+        start,
+        end,
+        "end"
+    );
+
+    input.focus();
+}
+
+function deleteCharacter() {
+
+    const start =
+        input.selectionStart ?? input.value.length;
+
+    const end =
+        input.selectionEnd ?? input.value.length;
+
+    if (start !== end) {
+
+        input.setRangeText(
+            "",
+            start,
+            end,
+            "end"
+        );
+
+    } else if (start > 0) {
+
+        input.setRangeText(
+            "",
+            start - 1,
+            start,
+            "end"
+        );
+    }
+
+    input.focus();
+}
+
+function createKeyboard() {
+
+    const container =
+        document.getElementById("keyboardRows");
+
+    container.replaceChildren();
+
+    keyboardRows.forEach(row => {
+
+        const rowElement =
+            document.createElement("div");
+
+        rowElement.className = "keyboardRow";
+
+        for (const character of row) {
+
+            const key =
+                document.createElement("button");
+
+            key.type = "button";
+            key.className = "key";
+
+            key.textContent = shiftEnabled
+                ? character.toUpperCase()
+                : character;
+
+            key.addEventListener("click", () => {
+
+                insertText(key.textContent);
+
+                if (shiftEnabled) {
+                    shiftEnabled = false;
+                    createKeyboard();
+                }
+            });
+
+            rowElement.appendChild(key);
+        }
+
+        container.appendChild(rowElement);
+    });
+
+    const controls =
+        document.createElement("div");
+
+    controls.className = "keyboardRow";
+
+    const specialKeys = [
+        {
+            label: "⇧ Shift",
+            className: "wide",
+            action: () => {
+                shiftEnabled = !shiftEnabled;
+                createKeyboard();
+            }
+        },
+        {
+            label: "Space",
+            className: "space",
+            action: () => insertText(" ")
+        },
+        {
+            label: "⌫",
+            className: "wide",
+            action: deleteCharacter
+        },
+        {
+            label: "↵ Enter",
+            className: "wide",
+            action: () => {
+                document
+                    .getElementById("searchForm")
+                    .requestSubmit();
+            }
+        }
+    ];
+
+    specialKeys.forEach(item => {
+
+        const key =
+            document.createElement("button");
+
+        key.type = "button";
+
+        key.className =
+            "key " + item.className;
+
+        key.textContent = item.label;
+
+        if (
+            item.label === "⇧ Shift" &&
+            shiftEnabled
+        ) {
+            key.classList.add("active");
+        }
+
+        key.addEventListener(
+            "click",
+            item.action
+        );
+
+        controls.appendChild(key);
+    });
+
+    container.appendChild(controls);
+}
+
+function toggleKeyboard(open) {
+
+    const keyboard =
+        document.getElementById("keyboard");
+
+    keyboard.hidden = !open;
+
+    document.getElementById("keyboardButton")
+        .setAttribute("aria-expanded", String(open));
+
+    if (open) {
+        input.focus();
+    }
+}
+
+document.getElementById("keyboardButton")
+    .addEventListener("click", () => {
+
+        const keyboard =
+            document.getElementById("keyboard");
+
+        toggleKeyboard(keyboard.hidden);
+    });
+
+document.getElementById("closeKeyboard")
+    .addEventListener("click", () => {
+
+        toggleKeyboard(false);
+    });
+
+createKeyboard();
+
+// ======================================
+// VIDEO PLAYER
+// ======================================
+
+function playVideo(video) {
+
+    const id = video.videoId;
+
+    document.getElementById("videoTitle")
+        .textContent = video.title || "Video";
+
+    document.getElementById("youtubeLink")
+        .href =
+            "https://www.youtube.com/watch?v=" + id;
+
+    document.getElementById("player").src =
+        "https://www.youtube-nocookie.com/embed/" + id;
+
+    const playerBox =
+        document.getElementById("playerBox");
+
+    playerBox.style.display = "block";
+
+    playerBox.scrollIntoView({
+        behavior: "smooth"
+    });
+}
+
+function closePlayer() {
+
+    document.getElementById("player").src = "";
+
+    document.getElementById("playerBox")
+        .style.display = "none";
+}
+
+document.getElementById("closePlayer")
+    .addEventListener("click", closePlayer);
+
+// ======================================
+// VIDEO CARDS
+// ======================================
+
+function createVideoCard(video) {
+
+    const id = video.videoId;
+
+    if (!/^[a-zA-Z0-9_-]{11}$/.test(id || "")) {
+        return false;
+    }
+
+    if (shownVideos.has(id)) {
+        return false;
+    }
+
+    shownVideos.add(id);
+
+    const card =
+        document.createElement("button");
+
+    card.type = "button";
+    card.className = "video";
+
+    const thumbnail =
+        document.createElement("img");
+
+    thumbnail.src =
+        "https://i.ytimg.com/vi/" +
+        id +
+        "/mqdefault.jpg";
+
+    thumbnail.loading = "lazy";
+    thumbnail.alt = "";
+
+    const info =
+        document.createElement("div");
+
+    info.className = "videoInfo";
+
+    const title =
+        document.createElement("h3");
+
+    title.textContent =
+        video.title || "Untitled video";
+
+    const channel =
+        document.createElement("p");
+
+    channel.textContent =
+        video.author || "";
+
+    info.appendChild(title);
+    info.appendChild(channel);
+
+    card.appendChild(thumbnail);
+    card.appendChild(info);
+
+    card.addEventListener("click", () => {
+        playVideo(video);
+    });
+
+    videosContainer.appendChild(card);
+
+    return true;
+}
+
+// ======================================
+// INVIDIOUS SEARCH
+// ======================================
+
+async function fetchVideos(query, page, preference) {
+
+    let availableServers;
+
+    if (preference === "auto") {
+
+        availableServers = [
+            ...new Set([
+                currentServer,
+                ...servers
+            ].filter(Boolean))
+        ];
+
+    } else {
+
+        availableServers = [preference];
+    }
+
+    for (const server of availableServers) {
+
+        const controller =
+            new AbortController();
+
+        const timeout = setTimeout(() => {
+            controller.abort();
+        }, 7000);
+
+        try {
+
+            const params =
+                new URLSearchParams({
+                    q: query,
+                    type: "video",
+                    page: String(page)
+                });
+
+            const url =
+                server +
+                "/api/v1/search?" +
+                params.toString();
+
+            const response = await fetch(url, {
+                signal: controller.signal,
+                credentials: "omit",
+                mode: "cors",
+                headers: {
+                    "Accept": "application/json"
+                }
+            });
+
+            if (!response.ok) {
+                throw new Error(
+                    "HTTP " + response.status
+                );
+            }
+
+            const data = await response.json();
+
+            if (!Array.isArray(data)) {
+                throw new Error(
+                    "Unexpected server response"
+                );
+            }
+
+            currentServer = server;
+
+            return data.filter(item =>
+                item &&
+                item.type === "video" &&
+                item.videoId
+            );
+
+        } catch (error) {
+
+            console.warn(
+                "Search provider unavailable:",
+                server,
+                error.message
+            );
+
+        } finally {
+
+            clearTimeout(timeout);
+        }
+    }
+
+    throw new Error(
+        "Search providers are unavailable or block CORS."
+    );
+}
+
+// ======================================
+// LOAD MORE VIDEOS
+// ======================================
+
+async function loadVideos() {
+
+    if (
+        loading ||
+        finished ||
+        !searchQuery
+    ) {
+        return;
+    }
+
+    loading = true;
+
+    const version = searchVersion;
+    const query = searchQuery;
+
+    const preference = document
+        .getElementById("serverSelect").value;
+
+    loadMoreButton.style.display = "none";
+
+    statusText.textContent =
+        "Loading videos...";
+
+    try {
+
+        let attempts = 0;
+
+        while (
+            videoBuffer.length < 10 &&
+            !finished &&
+            attempts < 3
+        ) {
+
+            const results = await fetchVideos(
+                query,
+                currentPage,
+                preference
+            );
+
+            if (version !== searchVersion) {
+                return;
+            }
+
+            currentPage++;
+            attempts++;
+
+            videoBuffer.push(...results);
+
+            if (results.length === 0) {
+                finished = true;
+            }
+        }
+
+        let added = 0;
+
+        while (
+            videoBuffer.length > 0 &&
+            added < 10
+        ) {
+
+            const video = videoBuffer.shift();
+
+            if (createVideoCard(video)) {
+                added++;
+            }
+        }
+
+        if (version !== searchVersion) {
+            return;
+        }
+
+        if (
+            added === 0 &&
+            videoBuffer.length === 0
+        ) {
+            finished = true;
+        }
+
+        statusText.textContent =
+            "Showing " +
+            videosContainer.children.length +
+            " videos" +
+            (finished ? " · No more results" : "");
+
+        if (!finished) {
+            loadMoreButton.style.display = "block";
+        }
+
+    } catch (error) {
+
+        if (version !== searchVersion) {
+            return;
+        }
+
+        statusText.textContent =
+            "Search error: " +
+            error.message +
+            " Try another provider.";
+
+        loadMoreButton.style.display = "block";
+
+    } finally {
+
+        if (version === searchVersion) {
+            loading = false;
+        }
+    }
+}
+
+// ======================================
+// SEARCH FORM
+// ======================================
+
+document.getElementById("searchForm")
+    .addEventListener("submit", event => {
+
+        event.preventDefault();
+
+        const query = input.value.trim();
+
+        if (!query) return;
+
+        searchVersion++;
+
+        searchQuery = query;
+        currentPage = 1;
+        currentServer = "";
+
+        videoBuffer = [];
+
+        loading = false;
+        finished = false;
+
+        shownVideos.clear();
+
+        videosContainer.replaceChildren();
+
+        closePlayer();
+
+        loadMoreButton.style.display = "none";
+
+        document.getElementById("heading")
+            .textContent = "Results for: " + query;
+
+        loadVideos();
+    });
+
+loadMoreButton.addEventListener(
+    "click",
+    loadVideos
+);
+
+// ======================================
+// AUTOMATIC INFINITE SCROLL
+// ======================================
+
+const observer = new IntersectionObserver(
+    entries => {
+
+        if (
+            entries[0].isIntersecting &&
+            loadMoreButton.style.display === "block" &&
+            videosContainer.children.length > 0 &&
+            !loading
+        ) {
+            loadVideos();
+        }
+    },
+    {
+        rootMargin: "300px"
+    }
+);
+
+observer.observe(
+    document.getElementById("scrollTrigger")
+);
+</script>
+
+</body>
+</html>
