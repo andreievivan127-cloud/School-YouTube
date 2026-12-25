@@ -2,181 +2,216 @@
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 
-<title>MyTube Lite</title>
+<meta
+  name="referrer"
+  content="strict-origin-when-cross-origin"
+>
+
+<title>MyTube 3.0</title>
 
 <style>
+:root {
+    color-scheme: dark;
+}
+
 * {
-    box-sizing: border-box;
+    box-sizing: border-box;
 }
 
 body {
-    margin: 0;
-    background: #0f0f0f;
-    color: white;
-    font-family: Arial, sans-serif;
+    margin: 0;
+    background: #0f0f0f;
+    color: white;
+    font-family: Arial, sans-serif;
 }
 
 header {
-    background: #202020;
-    padding: 15px;
-    display: flex;
-    align-items: center;
-    gap: 15px;
-    position: sticky;
-    top: 0;
-    z-index: 10;
+    background: #202020;
+    padding: 15px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    position: sticky;
+    top: 0;
+    z-index: 10;
 }
 
 .logo {
-    color: #ff3333;
-    font-size: 26px;
-    font-weight: bold;
+    color: #ff3333;
+    font-size: 25px;
+    font-weight: bold;
 }
 
-.search {
-    display: flex;
-    flex: 1;
-    gap: 10px;
+form {
+    display: flex;
+    flex: 1;
+    gap: 10px;
 }
 
 input {
-    flex: 1;
-    min-width: 0;
-    padding: 12px;
-    border-radius: 25px;
-    border: 1px solid #555;
-    background: #121212;
-    color: white;
-    font-size: 16px;
+    flex: 1;
+    min-width: 0;
+    background: #121212;
+    color: white;
+    border: 1px solid #555;
+    border-radius: 25px;
+    padding: 12px;
+    font-size: 16px;
 }
 
 button {
-    padding: 12px 18px;
-    background: #333;
-    color: white;
-    border: none;
-    border-radius: 20px;
-    cursor: pointer;
+    background: #333;
+    color: white;
+    border: none;
+    padding: 12px 18px;
+    border-radius: 20px;
+    cursor: pointer;
 }
 
 button:hover {
-    background: #555;
+    background: #555;
+}
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+    outline: 2px solid #80bfff;
 }
 
 .searchButton {
-    background: #e62117;
+    background: #e62117;
 }
 
 main {
-    padding: 20px;
-    max-width: 1300px;
-    margin: auto;
-}
-
-.videos {
-    display: grid;
-    grid-template-columns:
-        repeat(auto-fill, minmax(250px, 1fr));
-    gap: 20px;
-}
-
-.video {
-    background: #202020;
-    border-radius: 12px;
-    overflow: hidden;
-    cursor: pointer;
-    text-align: left;
-    padding: 0;
-    width: 100%;
-}
-
-.video:hover {
-    background: #303030;
-}
-
-.video img {
-    width: 100%;
-    aspect-ratio: 16 / 9;
-    object-fit: cover;
-}
-
-.videoInfo {
-    padding: 12px;
-}
-
-.videoInfo h3 {
-    font-size: 15px;
-    line-height: 1.4;
-    margin: 0;
-}
-
-.videoInfo p {
-    color: #aaa;
-    font-size: 13px;
-}
-
-#playerBox {
-    display: none;
-    margin-bottom: 30px;
-}
-
-iframe {
-    width: 100%;
-    max-width: 950px;
-    aspect-ratio: 16 / 9;
-    border: none;
-    border-radius: 12px;
-}
-
-#status {
-    color: #aaa;
-    margin: 20px 0;
-}
-
-#loadMore {
-    display: none;
-    margin: 30px auto;
+    max-width: 1300px;
+    margin: auto;
+    padding: 20px;
 }
 
 .settings {
-    margin-bottom: 20px;
+    margin-bottom: 20px;
 }
 
 select {
-    background: #252525;
-    color: white;
-    border: 1px solid #555;
-    padding: 8px;
-    border-radius: 8px;
+    background: #252525;
+    color: white;
+    padding: 8px;
+    border: 1px solid #555;
+    border-radius: 8px;
 }
 
-@media(max-width: 600px) {
-    header {
-        flex-wrap: wrap;
-    }
-
-    .search {
-        width: 100%;
-        flex-basis: 100%;
-    }
-
-    .videos {
-        grid-template-columns:
-            repeat(2, minmax(0, 1fr));
-        gap: 10px;
-    }
-
-    .videoInfo h3 {
-        font-size: 13px;
-    }
+.videos {
+    display: grid;
+    grid-template-columns:
+        repeat(auto-fill, minmax(250px, 1fr));
+    gap: 20px;
 }
 
-@media(max-width: 350px) {
-    .videos {
-        grid-template-columns: 1fr;
-    }
+.video {
+    background: #202020;
+    border: none;
+    border-radius: 12px;
+    overflow: hidden;
+    cursor: pointer;
+    text-align: left;
+    padding: 0;
+    width: 100%;
+}
+
+.video:hover {
+    background: #303030;
+}
+
+.video img {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+}
+
+.videoInfo {
+    padding: 12px;
+}
+
+.videoInfo h3 {
+    color: white;
+    font-size: 15px;
+    line-height: 1.4;
+    margin: 0;
+}
+
+.videoInfo p {
+    color: #aaa;
+    font-size: 13px;
+}
+
+#playerBox {
+    display: none;
+    margin-bottom: 30px;
+}
+
+#player {
+    width: 100%;
+    max-width: 950px;
+    aspect-ratio: 16 / 9;
+    border: none;
+    border-radius: 12px;
+    background: black;
+}
+
+.playerButtons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 15px 0;
+}
+
+#status {
+    color: #bbb;
+    margin: 20px 0;
+    line-height: 1.5;
+}
+
+#loadMore {
+    display: none;
+    margin: 30px auto;
+}
+
+.notice {
+    margin-top: 35px;
+    padding: 15px;
+    border: 1px solid #444;
+    border-radius: 12px;
+    color: #bbb;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+@media (max-width: 600px) {
+    header {
+        flex-wrap: wrap;
+    }
+
+    form {
+        flex-basis: 100%;
+    }
+
+    .videos {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+        gap: 10px;
+    }
+
+    .videoInfo h3 {
+        font-size: 13px;
+    }
+}
+
+@media (max-width: 350px) {
+    .videos {
+        grid-template-columns: 1fr;
+    }
 }
 </style>
 </head>
@@ -184,443 +219,511 @@ select {
 <body>
 
 <header>
-    <div class="logo">▶ MyTube</div>
+    <div class="logo">▶ MyTube</div>
 
-    <form class="search" id="searchForm">
-        <input
-            id="searchInput"
-            placeholder="Поиск видео..."
-            required
-        >
+    <form id="searchForm">
+        <input
+            id="searchInput"
+            type="search"
+            placeholder="Поиск видео..."
+            autocomplete="off"
+            required
+        >
 
-        <button class="searchButton">
-            🔍 Найти
-        </button>
-    </form>
+        <button class="searchButton" type="submit">
+            Найти
+        </button>
+    </form>
 </header>
 
 <main>
 
 <div class="settings">
-    Сервер поиска:
+    Сервер поиска:
 
-    <select id="serverSelect">
-        <option value="auto">
-            Автоматически
-        </option>
+    <select id="serverSelect">
+        <option value="auto">
+            Автоматически
+        </option>
 
-        <option value="https://inv.nadeko.net">
-            Nadeko
-        </option>
+        <option value="https://inv.nadeko.net">
+            Nadeko
+        </option>
 
-        <option value="https://invidious.nerdvpn.de">
-            NerdVPN
-        </option>
+        <option value="https://invidious.nerdvpn.de">
+            NerdVPN
+        </option>
 
-        <option value="https://invidious.tiekoetter.com">
-            Tiekoetter
-        </option>
-
-        <option value="https://yt.chocolatemoo53.com">
-            Chocolatemoo
-        </option>
-    </select>
+        <option value="https://invidious.tiekoetter.com">
+            Tiekoetter
+        </option>
+    </select>
 </div>
 
 <section id="playerBox">
-    <button id="closePlayer">
-        ✕ Закрыть видео
-    </button>
 
-    <h2 id="videoTitle"></h2>
+    <div class="playerButtons">
 
-    <iframe
-        id="player"
-        referrerpolicy="strict-origin-when-cross-origin"
-        allow="autoplay; encrypted-media; picture-in-picture"
-        allowfullscreen>
-    </iframe>
+        <button id="closePlayer" type="button">
+            ✕ Закрыть
+        </button>
+
+        <button id="openYouTube" type="button">
+            ▶ Открыть на YouTube
+        </button>
+
+    </div>
+
+    <h2 id="videoTitle"></h2>
+
+    <iframe
+        id="player"
+        title="YouTube video player"
+        referrerpolicy="strict-origin-when-cross-origin"
+        allow="autoplay; encrypted-media; picture-in-picture"
+        allowfullscreen>
+    </iframe>
+
+    <p>
+        Если появилась ошибка 153,
+        нажми «Открыть на YouTube».
+    </p>
+
 </section>
 
 <h2 id="heading">Поиск видео</h2>
 
-<p id="status">
-    Введи запрос, например «шахматы».
+<p id="status" role="status" aria-live="polite">
+    Введи запрос, например «шахматы».
 </p>
 
 <div class="videos" id="videos"></div>
 
-<button id="loadMore">
-    Загрузить ещё 10 видео
+<button id="loadMore" type="button">
+    Загрузить ещё 10 видео
 </button>
 
 <div id="scrollTrigger"></div>
 
+<div class="notice">
+    MyTube — независимый учебный проект.
+    Он не связан с YouTube или Google.
+
+    <br><br>
+
+    Поиск выполняется через сторонние серверы Invidious.
+    Выбранный сервер получает поисковые запросы.
+
+    <br><br>
+
+    MyTube не запрашивает пароли, не сохраняет
+    историю поиска и не использует собственную аналитику.
+
+    <br><br>
+
+    Внешние сервисы могут обрабатывать технические
+    данные согласно своим правилам конфиденциальности.
+</div>
+
 </main>
 
 <script>
+"use strict";
+
 const servers = [
-    "https://inv.nadeko.net",
-    "https://invidious.nerdvpn.de",
-    "https://invidious.tiekoetter.com",
-    "https://yt.chocolatemoo53.com"
+    "https://inv.nadeko.net",
+    "https://invidious.nerdvpn.de",
+    "https://invidious.tiekoetter.com"
 ];
 
 const videosContainer =
-    document.getElementById("videos");
+    document.getElementById("videos");
 
 const statusText =
-    document.getElementById("status");
+    document.getElementById("status");
 
 const loadMoreButton =
-    document.getElementById("loadMore");
+    document.getElementById("loadMore");
 
 let searchQuery = "";
 let currentPage = 1;
 let currentServer = "";
-let videoBuffer = [];
 
+let videoBuffer = [];
 let loading = false;
 let finished = false;
+
 let searchVersion = 0;
+let selectedVideoId = "";
 
 const shownVideos = new Set();
 
 document.getElementById("searchForm")
-    .addEventListener("submit", function(event) {
+    .addEventListener("submit", event => {
 
-        event.preventDefault();
+        event.preventDefault();
 
-        const query = document
-            .getElementById("searchInput")
-            .value.trim();
+        const query = document
+            .getElementById("searchInput")
+            .value.trim();
 
-        if (!query) return;
+        if (!query) return;
 
-        startSearch(query);
-    });
+        startSearch(query);
+    });
 
 function startSearch(query) {
 
-    searchVersion++;
+    searchVersion++;
 
-    searchQuery = query;
-    currentPage = 1;
-    currentServer = "";
+    searchQuery = query;
+    currentPage = 1;
+    currentServer = "";
 
-    videoBuffer = [];
+    videoBuffer = [];
 
-    loading = false;
-    finished = false;
+    loading = false;
+    finished = false;
 
-    shownVideos.clear();
+    shownVideos.clear();
 
-    videosContainer.replaceChildren();
+    videosContainer.replaceChildren();
 
-    document.getElementById("heading")
-        .textContent = "Результаты: " + query;
+    document.getElementById("heading")
+        .textContent = "Результаты: " + query;
 
-    document.getElementById("player").src = "";
+    closeVideo();
 
-    document.getElementById("playerBox")
-        .style.display = "none";
+    loadMoreButton.style.display = "none";
 
-    loadMoreButton.style.display = "none";
-
-    loadVideos();
+    loadVideos();
 }
 
-async function fetchVideos() {
+async function fetchVideos(query, page, serverPreference) {
 
-    const selected = document
-        .getElementById("serverSelect").value;
+    let availableServers;
 
-    let availableServers;
+    if (serverPreference === "auto") {
 
-    if (selected === "auto") {
+        availableServers = [
+            ...new Set([
+                currentServer,
+                ...servers
+            ].filter(Boolean))
+        ];
 
-        availableServers = [
-            ...new Set([
-                currentServer,
-                ...servers
-            ].filter(Boolean))
-        ];
+    } else {
 
-    } else {
+        availableServers = [serverPreference];
+    }
 
-        availableServers = [selected];
-    }
+    for (const server of availableServers) {
 
-    for (const server of availableServers) {
+        const controller = new AbortController();
 
-        const controller = new AbortController();
+        const timeout = setTimeout(() => {
+            controller.abort();
+        }, 7000);
 
-        const timeout = setTimeout(() => {
-            controller.abort();
-        }, 7000);
+        try {
 
-        try {
+            const params = new URLSearchParams({
+                q: query,
+                type: "video",
+                page: String(page)
+            });
 
-            const params = new URLSearchParams({
-                q: searchQuery,
-                type: "video",
-                page: String(currentPage)
-            });
+            const url =
+                server +
+                "/api/v1/search?" +
+                params.toString();
 
-            const url =
-                server +
-                "/api/v1/search?" +
-                params.toString();
+            const response = await fetch(url, {
+                method: "GET",
+                mode: "cors",
+                credentials: "omit",
+                referrerPolicy: "no-referrer",
+                signal: controller.signal,
+                headers: {
+                    "Accept": "application/json"
+                }
+            });
 
-            const response = await fetch(url, {
-                signal: controller.signal
-            });
+            if (!response.ok) {
+                throw new Error(
+                    "HTTP " + response.status
+                );
+            }
 
-            if (!response.ok) {
-                throw new Error("Ошибка сервера");
-            }
+            const data = await response.json();
 
-            const data = await response.json();
+            if (!Array.isArray(data)) {
+                throw new Error(
+                    "Неверный ответ сервера"
+                );
+            }
 
-            if (!Array.isArray(data)) {
-                throw new Error("Неверный ответ");
-            }
+            currentServer = server;
 
-            currentServer = server;
+            return data.filter(item =>
+                item &&
+                item.type === "video" &&
+                item.videoId
+            );
 
-            return data.filter(item =>
-                item.type === "video" &&
-                item.videoId
-            );
+        } catch (error) {
 
-        } catch (error) {
+            console.warn(
+                "Сервер поиска недоступен:",
+                server,
+                error.message
+            );
 
-            console.warn(
-                "Сервер недоступен:",
-                server,
-                error.message
-            );
+        } finally {
 
-        } finally {
+            clearTimeout(timeout);
+        }
+    }
 
-            clearTimeout(timeout);
-        }
-    }
-
-    throw new Error(
-        "Не удалось подключиться к серверам поиска."
-    );
+    throw new Error(
+        "Серверы поиска недоступны или блокируют CORS."
+    );
 }
 
 function createVideoCard(video) {
 
-    const id = video.videoId;
+    const id = video.videoId;
 
-    if (!/^[a-zA-Z0-9_-]{11}$/.test(id)) {
-        return false;
-    }
+    if (!/^[a-zA-Z0-9_-]{11}$/.test(id || "")) {
+        return false;
+    }
 
-    if (shownVideos.has(id)) {
-        return false;
-    }
+    if (shownVideos.has(id)) {
+        return false;
+    }
 
-    shownVideos.add(id);
+    shownVideos.add(id);
 
-    const card = document.createElement("button");
+    const card = document.createElement("button");
 
-    card.type = "button";
-    card.className = "video";
+    card.type = "button";
+    card.className = "video";
 
-    const thumbnail = document.createElement("img");
+    const thumbnail = document.createElement("img");
 
-    thumbnail.src =
-        "https://i.ytimg.com/vi/" +
-        id +
-        "/mqdefault.jpg";
+    thumbnail.src =
+        "https://i.ytimg.com/vi/" +
+        id +
+        "/mqdefault.jpg";
 
-    thumbnail.loading = "lazy";
-    thumbnail.alt = "";
+    thumbnail.loading = "lazy";
+    thumbnail.alt = "";
 
-    const info = document.createElement("div");
+    const info = document.createElement("div");
 
-    info.className = "videoInfo";
+    info.className = "videoInfo";
 
-    const title = document.createElement("h3");
+    const title = document.createElement("h3");
 
-    title.textContent =
-        video.title || "Без названия";
+    title.textContent =
+        video.title || "Без названия";
 
-    const channel = document.createElement("p");
+    const channel = document.createElement("p");
 
-    channel.textContent =
-        video.author || "";
+    channel.textContent =
+        video.author || "";
 
-    info.appendChild(title);
-    info.appendChild(channel);
+    info.append(title, channel);
 
-    card.appendChild(thumbnail);
-    card.appendChild(info);
+    card.append(thumbnail, info);
 
-    card.addEventListener("click", function() {
+    card.addEventListener("click", () => {
 
-        playVideo(id, title.textContent);
+        playVideo(id, title.textContent);
 
-    });
+    });
 
-    videosContainer.appendChild(card);
+    videosContainer.appendChild(card);
 
-    return true;
+    return true;
 }
 
 function playVideo(id, title) {
 
-    const playerBox =
-        document.getElementById("playerBox");
+    selectedVideoId = id;
 
-    const player =
-        document.getElementById("player");
+    document.getElementById("videoTitle")
+        .textContent = title;
 
-    document.getElementById("videoTitle")
-        .textContent = title;
+    document.getElementById("player").src =
+        "https://www.youtube-nocookie.com/embed/" +
+        id;
 
-    player.src =
-        "https://www.youtube-nocookie.com/embed/" +
-        id +
-        "?autoplay=1";
+    const playerBox =
+        document.getElementById("playerBox");
 
-    playerBox.style.display = "block";
+    playerBox.style.display = "block";
 
-    playerBox.scrollIntoView({
-        behavior: "smooth"
-    });
+    playerBox.scrollIntoView({
+        behavior: "smooth"
+    });
+}
+
+function closeVideo() {
+
+    document.getElementById("player").src = "";
+
+    document.getElementById("playerBox")
+        .style.display = "none";
 }
 
 document.getElementById("closePlayer")
-    .addEventListener("click", function() {
+    .addEventListener("click", closeVideo);
 
-        document.getElementById("player").src = "";
+document.getElementById("openYouTube")
+    .addEventListener("click", () => {
 
-        document.getElementById("playerBox")
-            .style.display = "none";
-    });
+        if (!selectedVideoId) return;
+
+        const url =
+            "https://www.youtube.com/watch?v=" +
+            selectedVideoId;
+
+        window.open(
+            url,
+            "_blank",
+            "noopener,noreferrer"
+        );
+    });
 
 async function loadVideos() {
 
-    if (loading || finished || !searchQuery) {
-        return;
-    }
+    if (loading || finished || !searchQuery) {
+        return;
+    }
 
-    loading = true;
+    loading = true;
 
-    const version = searchVersion;
+    const version = searchVersion;
+    const query = searchQuery;
 
-    loadMoreButton.style.display = "none";
+    const serverPreference = document
+        .getElementById("serverSelect").value;
 
-    statusText.textContent =
-        "🔄 Загружаем видео...";
+    loadMoreButton.style.display = "none";
 
-    try {
+    statusText.textContent =
+        "🔄 Загружаем видео...";
 
-        let attempts = 0;
+    try {
 
-        while (
-            videoBuffer.length < 10 &&
-            !finished &&
-            attempts < 3
-        ) {
+        let attempts = 0;
 
-            const results = await fetchVideos();
+        while (
+            videoBuffer.length < 10 &&
+            !finished &&
+            attempts < 3
+        ) {
 
-            if (version !== searchVersion) {
-                return;
-            }
+            const results = await fetchVideos(
+                query,
+                currentPage,
+                serverPreference
+            );
 
-            currentPage++;
-            attempts++;
+            if (version !== searchVersion) {
+                return;
+            }
 
-            videoBuffer.push(...results);
+            currentPage++;
+            attempts++;
 
-            if (results.length === 0) {
-                finished = true;
-            }
-        }
+            videoBuffer.push(...results);
 
-        let added = 0;
+            if (results.length === 0) {
+                finished = true;
+            }
+        }
 
-        while (
-            videoBuffer.length > 0 &&
-            added < 10
-        ) {
+        let added = 0;
 
-            const video = videoBuffer.shift();
+        while (
+            videoBuffer.length > 0 &&
+            added < 10
+        ) {
 
-            if (createVideoCard(video)) {
-                added++;
-            }
-        }
+            const video = videoBuffer.shift();
 
-        if (version !== searchVersion) {
-            return;
-        }
+            if (createVideoCard(video)) {
+                added++;
+            }
+        }
 
-        if (added === 0 && videoBuffer.length === 0) {
-            finished = true;
-        }
+        if (version !== searchVersion) {
+            return;
+        }
 
-        statusText.textContent =
-            "Показано видео: " +
-            videosContainer.children.length;
+        if (
+            added === 0 &&
+            videoBuffer.length === 0
+        ) {
+            finished = true;
+        }
 
-        if (!finished) {
-            loadMoreButton.style.display = "block";
-        }
+        statusText.textContent =
+            "Показано видео: " +
+            videosContainer.children.length;
 
-    } catch (error) {
+        if (!finished) {
+            loadMoreButton.style.display = "block";
+        }
 
-        if (version !== searchVersion) {
-            return;
-        }
+    } catch (error) {
 
-        statusText.textContent =
-            "❌ " + error.message +
-            " Попробуй другой сервер. " +
-            "Возможно, Chrome блокирует запросы CORS.";
+        if (version !== searchVersion) {
+            return;
+        }
 
-        loadMoreButton.style.display = "block";
+        statusText.textContent =
+            "❌ Ошибка поиска: " +
+            error.message +
+            " Попробуй выбрать другой сервер.";
 
-    } finally {
+        loadMoreButton.style.display = "block";
 
-        if (version === searchVersion) {
-            loading = false;
-        }
-    }
+    } finally {
+
+        if (version === searchVersion) {
+            loading = false;
+        }
+    }
 }
 
 loadMoreButton.addEventListener(
-    "click",
-    loadVideos
+    "click",
+    loadVideos
 );
 
 const observer = new IntersectionObserver(
-    entries => {
+    entries => {
 
-        if (
-            entries[0].isIntersecting &&
-            !loading &&
-            !finished &&
-            videosContainer.children.length > 0
-        ) {
+        if (
+            entries[0].isIntersecting &&
+            !loading &&
+            !finished &&
+            videosContainer.children.length > 0
+        ) {
 
-            loadVideos();
-        }
-    },
-    {
-        rootMargin: "300px"
-    }
+            loadVideos();
+        }
+    },
+    {
+        rootMargin: "300px"
+    }
 );
 
 observer.observe(
-    document.getElementById("scrollTrigger")
+    document.getElementById("scrollTrigger")
 );
 </script>
 
